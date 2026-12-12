@@ -1,59 +1,76 @@
 <?php
 
-    $archivo = "datos/usuarios.json";
 
-    $contenido = file_get_contents($archivo);
+// ini_set("display_errors", 1);
+// error_reporting(E_ALL);
 
-    $usuarios = json_decode($contenido, true);
+session_start();
 
+include_once "controlador/Controlador.php";
+include_once "middleware/Auth.php";
+include_once "modelo/Menu.php";
+
+// require_once "modelo/Usuario.php";
+
+// $usuario = new Usuario();
+
+// print_r($usuario->leerPaises());
+
+// require_once "modelo/Pedido.php";
+
+// $pedido = new Pedido();
+
+// echo $pedido->calcularImporte(1.95, 4);
+
+// echo "<br>";
+
+// echo $pedido->calcularTotal([7.80, 3.50, 2.25]);
+if (!isset($_GET["action"])) {
+    $action = "main";
+} else {
+    $action = $_GET["action"];
+}
+
+$controlador = new Controlador();
+$auth = new Auth();
+
+$user = $auth->getCurrentUserName();
+
+if ($auth->validateUserAllowed($user, $action)) {
+
+    switch ($action) {
+
+        case "main":
+            $controlador->main();
+            break;
+
+        case "login":
+            $controlador->login();
+            break;
+
+        case "logout":
+            $controlador->logout();
+            break;
+
+        case "perfil":
+            $controlador->perfil();
+            break;
+
+        case "guardarPerfil":
+            $controlador->guardarPerfil();
+            break;
+        case "pedido":
+            $controlador->pedido();
+            break;
+
+        default:
+            $controlador->error();
+            break;
+    }
+
+} else {
+
+    $controlador->error();
+
+}
 ?>
-
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sushito - Restaurante japonés</title>
-    <link rel="stylesheet" href="estilos.css">
-</head>
-<body>
-
-    <header>
-        <h1>Sushito</h1>
-        <p>Auténtico sabor japonés</p>
-    </header>
-
-    <nav>
-        <a href="index.php">Inicio</a>
-        <a href="vista/perfil.php">Perfil</a>
-        <a href="vista/pedido.php">Generar pedido</a>
-        <a href="vista/carta.php">Gestión de carta</a>
-        <a href="vista/clientes.php">Mejores clientes</a>
-    </nav>
-
-    <main>
-        <section class="bienvenida">
-            <h2>¡Bienvenido a Sushito!</h2>
-            <p>
-                Descubre nuestra selección de sushi y platos japoneses.
-                Prepara tu pedido y disfruta de nuestros sabores desde casa.
-            </p>
-        </section>
-
-        <section class="conexion">
-            <h2>Iniciar sesión</h2>
-
-            <form action="" method="POST">
-                <label for="username">Nombre de usuario:</label>
-                <input type="text" id="username" name="username" required>
-
-                <label for="password">Contraseña:</label>
-                <input type="password" id="password" name="password" required>
-
-                <button type="submit">Conectarse</button>
-            </form>
-        </section>
-    </main>
-</body>
-</html>
