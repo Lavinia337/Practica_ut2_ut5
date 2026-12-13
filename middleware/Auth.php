@@ -1,6 +1,6 @@
 <?php
 
-require_once "modelo/Usuario.php";
+include_once "modelo/Usuario.php";
 
 class Auth {
 

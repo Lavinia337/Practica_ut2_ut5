@@ -1,5 +1,4 @@
 <?php
-
 require_once "vista/Vista.php";
 
 $vista = new Vista();

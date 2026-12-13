@@ -1,6 +1,5 @@
 <?php
-
-require_once "modelo/Modelo.php";
+include_once "modelo/Modelo.php";
 
 class Pedido extends Modelo {
 
@@ -137,3 +136,4 @@ class Pedido extends Modelo {
 }
 
 }
+?>

@@ -1,9 +1,9 @@
 <?php
 
-require_once "modelo/Usuario.php";
-require_once "middleware/Auth.php";
-require_once "modelo/Pedido.php";
-require_once "modelo/Menu.php";
+include_once "modelo/Usuario.php";
+include_once "middleware/Auth.php";
+include_once "modelo/Pedido.php";
+include_once "modelo/Menu.php";
 
 class Controlador {
 

@@ -1,6 +1,5 @@
 <?php
-
-require_once "modelo/Modelo.php";
+include_once "modelo/Modelo.php";
 
 class Usuario extends Modelo {
 

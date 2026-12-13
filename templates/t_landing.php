@@ -1,5 +1,4 @@
 <?php
-
 include_once "vista/Vista.php";
 
 $vista = new Vista();
