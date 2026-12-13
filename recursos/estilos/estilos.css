@@ -46,3 +46,9 @@ td, th {
 img {
     width: 100px;
 }
+
+.alergeno {
+    width: 30px;
+    height: 30px;
+    margin: 3px;
+}

@@ -20,7 +20,7 @@ $vista = new Vista();
 
     <h2>Error</h2>
 
-    <p>La opción seleccionada no está disponible.</p>
+    <p><?= htmlspecialchars($mensaje ?? "La opción seleccionada no está disponible.") ?></p>
 
     <a href="index.php?action=main">Volver al inicio</a>
 

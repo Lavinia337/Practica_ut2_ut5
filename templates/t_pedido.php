@@ -13,6 +13,8 @@ echo $vista->mainStart();
 
 echo "<h2>Generar pedido</h2>";
 
+echo $vista->formStart("index.php?action=comprobarOfertas");
+
 foreach ($categorias as $categoria) {
 
     echo "<h3>$categoria</h3>";
@@ -30,7 +32,7 @@ foreach ($categorias as $categoria) {
     foreach ($platos as $indice => $plato) {
 
         if ($plato["categoria"] == $categoria) {
-
+            $cantidad = $cantidades[$indice] ?? 0;
             echo "<tr>";
 
             echo "<td>" . htmlspecialchars($plato["nombre"]) . "</td>";
@@ -45,20 +47,78 @@ foreach ($categorias as $categoria) {
 
             foreach ($plato["alergenos"] as $alergeno) {
 
-                echo htmlspecialchars($alergeno) . "<br>";
+                $imagen = str_replace(" ", "_", $alergeno);
+
+                echo "<img src='recursos/alergenos/ale_$imagen.png'
+                        alt='$alergeno'
+                        title='$alergeno'
+                        class='alergeno'>";
+
             }
 
             echo "</td>";
 
-            echo "<td>
-                    <input type='number' name='cantidad[$indice]' min='0' value='0'>
-                  </td>";
+            echo "<td>";
 
-            echo "</tr>";
+                if (in_array($categoria, ["Nigiri", "Maki", "Temaki"])) {
+
+                    echo "<input type='number' name='cantidad[$indice]'
+                                min='0' max='24' step='2' value='$cantidad' required>";
+
+                } elseif ($categoria == "Sashimi") {
+
+                    echo "<input type='number' name='cantidad[$indice]'
+                                min='0' max='24' step='1' value='$cantidad' required>";
+
+                } else {
+
+                    echo "<input type='number' name='cantidad[$indice]'
+                                min='0' step='1' value='$cantidad' required>";
+
+                }
+
+                echo "</td>";
+                echo "</tr>";
+
         }
     }
 
     echo "</table>";
+}
+
+echo "<button type='submit'>Comprobar ofertas</button>";
+
+echo $vista->formEnd();
+
+if (!empty($errores)) {
+
+    echo $vista->errores($errores);
+
+}
+
+if (isset($total)) {
+
+    echo "<h3>Resumen del pedido</h3>";
+
+    echo "<p>Bandejas de nigiri: $bandejasNigiri</p>";
+    echo "<p>Bandejas de maki: $bandejasMaki</p>";
+
+    echo "<p>Subtotal: " . number_format($subtotal, 2) . " €</p>";
+
+    echo "<p>Descuento: " . number_format($descuento, 2) . " €</p>";
+
+    echo "<p>Total: " . number_format($total, 2) . " €</p>";
+}
+
+if (isset($_SESSION["pedido"])) {
+
+    echo $vista->formStart(
+        "index.php?action=finalizarPedido"
+    );
+
+    echo "<button type='submit'>Finalizar pedido</button>";
+
+    echo $vista->formEnd();
 }
 
 echo $vista->mainEnd();

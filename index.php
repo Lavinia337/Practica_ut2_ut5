@@ -41,30 +41,44 @@ if ($auth->validateUserAllowed($user, $action)) {
     switch ($action) {
 
         case "main":
-            $controlador->main();
+            $controlador -> main();
             break;
 
         case "login":
-            $controlador->login();
+            $controlador -> login();
             break;
 
         case "logout":
-            $controlador->logout();
+            $controlador -> logout();
             break;
 
         case "perfil":
-            $controlador->perfil();
+            $controlador -> perfil();
             break;
 
         case "guardarPerfil":
-            $controlador->guardarPerfil();
+            $controlador -> guardarPerfil();
             break;
         case "pedido":
-            $controlador->pedido();
+            $controlador -> pedido();
             break;
-
+        case "comprobarOfertas":
+            $controlador -> comprobarOfertas();
+            break;
+        case "finalizarPedido":
+            $controlador -> finalizarPedido();
+            break;
+        case "carta":
+            $controlador -> carta();
+            break;
+        case "anadiPlato":
+            $controlador -> anadirPlato();
+            break;
+        case "guardarCarta":
+            $controlador -> guardarCarta();
+            break;
         default:
-            $controlador->error();
+            $controlador -> error();
             break;
     }
 

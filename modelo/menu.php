@@ -75,4 +75,100 @@ class Menu extends Modelo {
         return array_unique($alergenos);
     }
 
+    public function validarPlato(array $plato): bool {
+
+        if (empty(trim($plato["categoria"] ?? "")) ||
+            empty(trim($plato["nombre"] ?? "")) ||
+            empty(trim($plato["imagen"] ?? ""))) {
+
+            return false;
+        }
+
+        if (!isset($plato["precio"]) ||
+            !is_numeric($plato["precio"]) ||
+            $plato["precio"] <= 0) {
+
+            return false;
+        }
+
+        if (!in_array(
+            $plato["categoria"],
+            $this->leerCategorias()
+        )) {
+
+            return false;
+        }
+
+        return true;
+    }
+
+    public function anadirPlato(array $platos, array $plato): array {
+
+    $platos[] = $plato;
+
+    return $platos;
+    }
+
+    public function modificarPlato(array $platos,int $indice, array $plato): array {
+
+        $platos[$indice] = $plato;
+
+        return $platos;
+    }
+
+    public function eliminarPlato(array $platos,int $indice): array {
+
+        unset($platos[$indice]);
+
+        return $platos;
+    }
+
+    public function guardarMenu(array $platos): void {
+
+        foreach ($platos as $plato) {
+
+            if (!$this->validarPlato($plato)) {
+
+                throw new Exception(
+                    "Falta información o hay datos incorrectos en un plato."
+                );
+            }
+        }
+
+        $archivo = fopen($this->archivo, "w");
+
+        if ($archivo === false) {
+
+            throw new Exception("No se puede abrir menu.csv");
+        }
+
+        foreach ($platos as $plato) {
+
+            $fila = [
+                $plato["categoria"],
+                $plato["nombre"],
+                number_format($plato["precio"], 2, ".", ""),
+                $plato["imagen"],
+                $plato["alergenos"] ?? ""
+            ];
+
+            $resultado = fputcsv(
+                $archivo,
+                $fila,
+                "\t",
+                '"',
+                ""
+            );
+
+            if ($resultado === false) {
+
+                fclose($archivo);
+
+                throw new Exception("Error al guardar la carta");
+            }
+        }
+
+        fclose($archivo);
+    }
+
 }

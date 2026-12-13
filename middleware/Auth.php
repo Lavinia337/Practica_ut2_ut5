@@ -4,7 +4,7 @@ require_once "modelo/Usuario.php";
 
 class Auth {
 
-    public function getCurrentUserName(): ?string { //usuario???
+    public function getCurrentUserName(): ?string { //usuario conectado???
 
         return $_SESSION["user"] ?? null;
 
@@ -31,7 +31,9 @@ class Auth {
             if ($_SESSION["rol"] == "cliente") {
 
                 if ($action == "pedido" ||
-                    $action == "clientes") {
+                    $action == "clientes" ||
+                    $action == "comprobarOfertas" ||
+                    $action == "finalizarPedido") {
 
                     return true;
                 }

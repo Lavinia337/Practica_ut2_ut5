@@ -245,4 +245,9 @@ class Vista {
         return $html;
     }
 
+    public function formatoTicket(float $importe): string {
+
+        return sprintf("%'#7.2f", $importe) . " €";
+    }
+
 }
